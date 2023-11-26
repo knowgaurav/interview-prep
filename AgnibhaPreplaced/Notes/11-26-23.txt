@@ -1,0 +1,195 @@
+You are given a 0-indexed array of positive integers nums and a positive integer limit.
+
+In one operation, you can choose any two indices i and j and swap nums[i] and nums[j] if |nums[i] - nums[j]| <= limit.
+
+Return the lexicographically smallest array that can be obtained by performing the operation any number of times.
+
+An array a is lexicographically smaller than an array b if in the first position where a and b differ, array a has an element that is less than the corresponding element in b. For example, the array [2,10,3] is lexicographically smaller than the array [10,2,3] because they differ at index 0 and 2 < 10.
+
+Input: nums = [1,7,6,18,2,1], limit = 3
+Output: [1,6,7,18,1,2] =  [1, 6, 7, 18, 1, 2]
+
+[1, 7, 6, 18, 2, 1] 
+ 0  1  2   3  4  5
+
+0 - 4 - 5 [1, 2, 1] -> [1, 1, 2] - 1
+1 - 2 -> [7, 6] -> [6, 7] - 2
+3 -> [18] -> [18] - 3
+[1, 1, 2, 6, 7, 18] -> [1, 1, 2], [6, 7], [18]
+
+[1, 6, 7, 18, 1, 2]
+
+
+0 4 5
+
+2 1 1 
+1 2 1
+
+1 1 2
+
+
+[7, 2, 1] limit = 5
+
+0 - 1
+1 - 2  
+
+
+0 - 1 - 2
+
+[2, 7, 1]
+[1, 7, 2]
+[1, 2, 7]
+
+Observation: In a connected component any element can take any other element's place.
+
+
+
+[4, 3 ,2 , 1] limit = 1
+
+
+
+
+[1, 2, 3, 4]
+
+
+1. Find components. 
+
+
+
+
+You are given a string s and a positive integer k.
+
+Let vowels and consonants be the number of vowels and consonants in a string.
+
+A string is beautiful if:
+
+vowels == consonants.
+(vowels * consonants) % k == 0, in other terms the multiplication of vowels and consonants is divisible by k.
+Return the number of non-empty beautiful substrings in the given string s.
+
+A substring is a contiguous sequence of characters in a string.
+
+Vowel letters in English are 'a', 'e', 'i', 'o', and 'u'.
+
+Consonant letters in English are every letter except vowels.
+
+
+Substring of length L
+
+Vowel # = V
+Consonant # = C = V
+
+V + V = L
+
+V = L / 2
+
+(V * C) % K = 0
+
+(V * V) % K = 0
+((L / 2) * (L / 2)) % K = 0
+
+(L / 2) ^2 % K = 0
+
+
+Prime factors = K ;  (3 ^ 2) * (7 ^ 2) = (p1 ^ cnt1) * (p2 ^ cnt2)
+(3 ^ 3) L = 3 ^ 2 * 2
+L^2 to be divisible K
+L = (3 ^ 1) * (7 ^ 1) * 2 
+
+L * L = (3 ^ 1) * (7 ^ 1) * (3 ^ 1) * (7 ^ 1) = (3 ^ 2) * (7 ^ 2) * (11 ^ 2) * (13 ^2) =(K * (11 ^ 2) * (13 ^2) % K )== 0 
+
+
+L = prime factor of L will have same prime factor values of K with cnt / 2 power and 1 extra 2 as a prime factor.
+
+
+
+
+16 = 2 * 2 * 2* 2 = 2 ^ 4
+
+100 = 5 * 5 * 2 *2 = 5 ^ 2 * 2 ^2
+
+
+
+
+
+1. [1, -1, 1, 1, -1, -1], number of arrays with subarray sum as 0. 
+
+2. [1, -1, 1, 1, -1, -1], number of arrays with subarray sum as 0 whose length is divisible by K - map<prefix_sum_value, length % k> count;
+3. Input: s = "baeyh", k = 2
+
+ "baeyh" = [1, -1, -1, 1, 1] -> k = L
+
+
+[1, 0, 1, 2, 1, 0]
+
+[0] = -1
+[1] = 1
+
+
+0 = {1, 1, 1} -> 1, k = 2
+map<int, map<int, int>> count;
+
+map<prefix_sum_value, length % k> count;
+
+count[prefix[i]][i %k];
+count [{prefix[i], i % k}] 
+
+count[prefix[i]][i %k]++;
+7 - 5
+7 - 3
+7 - 1
+
+length % k = 0
+
+(i - j) % k = 0
+i %k = j % k
+
+j----------------i
+
+length = i - (j + 1) + 1 = i - j - 1 + 1 = i - j
+length % k = 0
+(i - j) %k = 0
+i %k = j %k
+
+
+
+1, 2, 3, 4, 5, 6, k = 2
+
+1 0 1 0 1 0
+length = 2
+6 - 4
+0 - 0
+
+6 - 4 i = 6, j = 4
+6 - 2,  i = 6, j = 2
+
+[0] = {1, 2, 3, 4, 5}-> j,  i
+
+(i - j)  
+V = (i - j)   / 2
+C = (i - j)   / 2
+
+v * v % k == 0
+
+
+
+abc
+[-1, 1, 1]
+[-1, 0, 1]
+[0] = {-1} -> 2 
+
+
+https://leetcode.com/problems/subsets/
+https://leetcode.com/problems/repeated-dna-sequences/
+https://leetcode.com/problems/hamming-distance/
+https://leetcode.com/problems/sum-of-two-integers/
+https://leetcode.com/problems/majority-element/
+https://leetcode.com/problems/number-of-1-bits/
+https://leetcode.com/problems/missing-number/
+https://leetcode.com/problems/find-the-difference/
+https://leetcode.com/problems/power-of-two/
+https://leetcode.com/problems/single-number/
+https://tinyurl.com/oxtpdeg
+https://tinyurl.com/y4hgvu2y
+https://tinyurl.com/tadg5uf
+https://tinyurl.com/y6hbtal7 
