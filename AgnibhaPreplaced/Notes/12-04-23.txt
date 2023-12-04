@@ -1,0 +1,164 @@
+Sum of Two Integers
+Number of 1 Bits
+Counting Bits
+Missing Number
+Reverse Bits 
+
+https://leetcode.com/problems/xor-queries-of-a-subarray/
+
+https://leetcode.com/problems/total-hamming-distance/
+
+https://leetcode.com/problems/bitwise-ors-of-subarrays/
+
+
+Mock Interview Plan 1: 
+
+Sliding window
+Arrays 
+Strings
+
+
+Mock Interview Plan 2: 
+
+Binary Search
+Bit Manipulation
+
+Mock Interview Plan 3: 
+
+Heaps
+Greedy
+
+Mock Interview Plan 4: 
+
+DP
+Recursion + Backtracking
+
+Mock Interview Plan 5: 
+
+Graph
+Trees
+
+Mock Interview Plan 6: 
+
+Advanced Data Structure (Trie + Fenwick Tree + Segment Tree)
+
+Mock Interview Plan 7:
+
+Stacks
+Queues
+Linked List
+
+Bit Manipulation
+
+AND &
+OR |
+XOR ^
+>> Right Shift (divide the number by 2^i)
+
+1000 -> 100 -> 10 -> 1 -> 0 -> 0 -> 0
+
+<< Left Shift ( multiply the number by 2 ^ i)
+
+1 -> 10 -> 100 -> 1000 -> ....
+
+[2, 3, 4, 5, 6] -> 
+
+[10, 11, 100, 101, 110]
+
+[0, 1, 0, 1, 0] -> Answer O(N)
+[1, 1, 0, 0, 1] -> Answer
+[0, 0, 1, 1, 1] -> Answer
+
+
+
+1 <= arr[i] <= 10^5 
+10^5  -> 2^17  > 10^5
+
+for(int bit_number = 0; bit_number <= 17; bit_number++){
+	vector<int>
+}
+
+
+
+101 -> 5
+
+101 & 1 -> 0th bit value
+
+
+101
+001
+
+101 -> 1st bit
+
+1101010011 - 5th bit
+
+1101010011 - 0th bit (&1)
+ 110101001 - 1st bit (&1)
+  11010100 - 2nd bit (&1)
+   1101010 - 3rd bit (&1)
+    110101 - 4th bit (&1)
+     11010 - 5th bit (&1)
+
+
+
+[1, 2, 3] -> 
+
+[1/0] 1-> The element stays. 0 -> element does not stay
+
+111 -> [1, 2, 3]
+
+010 -> [2]
+
+000 -> 111 []
+
+0 000
+1 001
+2 010
+3 011
+4 100
+5 101
+6 110
+7 111
+
+
+011 -> 3 0, 1, 2
+
+for(int i = 0; i < (1 << size_array); i++){ 2 ^ size_array
+	vector<int> temp; 
+	for(int j = 0; j < size_array; j++){ // size_array
+		if(GetBit(i, j)){
+			temp.push_back(arr[j]);
+		}
+	}
+}
+n * 2^n
+1 << 1 = 2
+10 -> 2
+100 -> 4
+1000 -> 8 
+
+
+void Out(vector<int>& v) {
+	for (auto& it : v) {
+		cout << it << " ";
+	}
+	cout << endl;
+}
+int GetBit(int mask, int idx) {
+	return (mask >> idx) & 1;
+}
+void Solve() {
+	int n;
+	cin >> n;
+	vector<int> v(n);
+	for (auto& it : v) cin >> it;
+
+	for (int bit_number = 0; bit_number <= 10; bit_number++) {
+		vector<int> temp;
+		for (auto& it : v) {
+			temp.pb(GetBit(it, bit_number)); // O(N) -> n * K
+		}
+		Out(temp);
+	}
+// K -> log2(10^9) -> 31  31 * N
+} 
