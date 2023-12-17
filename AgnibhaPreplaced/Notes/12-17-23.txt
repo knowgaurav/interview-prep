@@ -1,0 +1,122 @@
+Q. You are given an array nums consisting of positive integers.
+
+Return the number of subarrays of nums that are in strictly increasing order.
+
+A subarray is a contiguous part of an array.
+
+ 
+Example 1:
+
+Input: nums = [1,3,5,4,4,6]
+Output: 10
+Explanation: The strictly increasing subarrays are the following:
+- Subarrays of length 1: [1], [3], [5], [4], [4], [6].
+- Subarrays of length 2: [1,3], [3,5], [4,6].
+- Subarrays of length 3: [1,3,5].
+The total number of subarrays is 6 + 3 + 1 = 10.
+Example 2:
+
+Input: nums = [1,2,3,4,5]
+Output: 15
+Explanation: Every subarray is strictly increasing. There are 15 possible subarrays that we can take.
+
+dequeue<int> q1;
+int n = nums.size(), res = 0;
+
+for(int start=0, end=0, end<n; end++){
+  while(!q1.empty() && q1.back() >= nums[end]){
+  	q1.pop_front();
+    start++;
+  }
+  
+  q1.push(nums[end]);
+  res += (end-start+1);
+}
+
+res = 1 + 2 + 3 = 6 + 1 + 1 + 2  = 10
+1 -> 1,3 -> 1,3,5
+
+[4, 4] -> Proper subarray
+
+Q. You are given a 0-indexed integer array candies, where candies[i] represents the flavor of the ith candy. 
+Your mom wants you to share these candies with your little sister by giving her k consecutive candies, but you want to keep as many flavors of candies as possible for yourself.
+
+Return the maximum number of unique flavors of candy you can keep after sharing with your sister.
+
+Example 1:
+
+Input: candies = [1,2,2,3,4,3], k = 3
+Output: 3
+Explanation: 
+Give the candies in the range [1, 3] (inclusive) with flavors [2,2,3].
+You can eat candies with flavors [1,4,3].
+There are 3 unique flavors, so return 3.
+Example 2:
+
+Input: candies = [2,2,2,2,3,3], k = 2
+Output: 2
+Explanation: 
+Give the candies in the range [3, 4] (inclusive) with flavors [2,3].
+You can eat candies with flavors [2,2,2,3].
+There are 2 unique flavors, so return 2.
+Note that you can also share the candies with flavors [2,2] and eat the candies with flavors [2,2,3,3].
+Example 3:
+
+Input: candies = [2,4,5], k = 0
+Output: 3
+Explanation: 
+You do not have to give any candies.
+You can eat the candies with flavors [2,4,5].
+There are 3 unique flavors, so return 3.
+ 
+ 
+ [a, b, c, d, e, f] k = 2
+ 
+ Input: candies = [1,2,2,3,4,3], k = 3
+ 
+ 1 - 1
+ 2 - 0
+ 3 - 1
+ 4 - 1
+   
+   1 - 1
+   2 - 1
+   3 - 1
+   map.size() = 3
+   
+   1 - 1
+   2 - 0
+   3 - 1
+   map.size() = 3
+   
+for(int start=0, end=0; end<n; end++){
+	if(freq[num[end]] == 1) freq.erase(nums[end]);
+  else freq[num[end]]--;
+  
+  while(end-start+1 > k){
+  	freq[nums[start]]++;
+    start++;
+  }
+  
+  if(end-start+1 == k){
+  	res = max(res, freq.size());
+  }
+}
+
+Mock Interview [12/17]
+
+Strengths:
+
+1. Came up with the first problem's optimal and brute force solution very fast.
+2. Good knowledge of time and space complexity.
+3. Good clarifying questions on the problem statement.
+4. Was able to catch the hints properly and accurately.
+5. Have strong and fast implementation speed.
+
+Suggestions:
+
+1. Read the question carefully and clarify all your doubts on edge cases.
+2. Use meaningful variable and method names. Don't use variable names like "q1".
+3. Write the code in a method/class while solving a problem in an interview.
+4. Dry run the code on your own. It will help you to find the edge cases on your own.
+5. Ask for hints when you are stuck. 
