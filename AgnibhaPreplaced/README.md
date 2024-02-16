@@ -1,65 +1,56 @@
-# Coding interview prep with Preplaced
+# Interview Preparation with Agnibha Chakraborty
 
-C++ practice problems, mock interview plans, and session notes from a three-month, one-on-one mentorship with [Agnibha Chakraborty](https://www.linkedin.com/in/agnibhachakraborty).
+A collection of C++ implementations, problem-solving exercises, and learning notes from a three-month mentorship with [Agnibha Chakraborty](https://www.linkedin.com/in/agnibhachakraborty).
 
-[Practice by topic](#practice-by-topic) · [Session notes](#session-notes) · [Certificate](#certificate)
+The mentorship focused on improving algorithmic thinking, strengthening DSA fundamentals, and developing better technical interviewing skills.
 
-## Where to start
+## Areas of Focus
 
-- **Preparing for a mock interview?** Pick one of the [six interview plans](Notes/Schedule.txt). The first covers sliding windows, arrays, stacks, queues, strings, and linked lists.
-- **Reviewing a specific problem?** Open the session notes for the prompt and examples, then compare your approach with the C++ implementation.
+- **Problem Solving** — Identifying patterns and developing optimized solutions.
+- **Data Structures** — Understanding their applications and implementation trade-offs.
+- **Algorithms** — Exploring different approaches and analyzing complexity.
+- **Interview Preparation** — Practicing problem decomposition, communication, and solution walkthroughs.
 
-<details>
-<summary>Try a worked example · Stock trading with a cooldown (14 January 2024)</summary>
+## Key Learnings
 
-In the [January 14 problem](Notes/01-14-24.txt), you must wait one day after selling a stock before you can buy again. How much profit can you make?
+### Recognizing Problem-Solving Patterns
 
-For prices `[1, 2, 3, 0, 2]`, the best profit is **3**. Buy at 1, sell at 2, wait a day, then buy at 0 and sell at 2.
+Understanding how similar underlying techniques can be applied across seemingly different problems, particularly in sliding windows, binary search, and dynamic programming.
 
-To run the example, replace the empty `main()` in a local copy of the [C++ solution](DPWorkshop/dpOnStocks/bestTimeToBuyAndSellStocksWithCooldown.cpp) with this test case.
+### Breaking Down Complex Problems
 
-```cpp
-int main() {
-    vector<int> prices = {1, 2, 3, 0, 2};
-    cout << Solution().maxProfit(prices) << '\n';  // 3
-}
-```
+Working through constraints, smaller examples, edge cases, and intermediate observations before arriving at an optimized solution.
 
-The solution uses `<bits/stdc++.h>`. Compile with GCC and its standard library.
+### Developing Algorithmic Intuition
 
-</details>
+Exploring why an approach works, when it becomes inefficient, and how alternative data structures or algorithms can improve it.
 
-## Practice by topic
+### Communicating During Interviews
 
-| Topic | Examples |
-| --- | --- |
-| [Dynamic programming](DPWorkshop/) | [House Robber III](DPWorkshop/decisionMaking/houseRobberIII.cpp), [stock trading with cooldown](DPWorkshop/dpOnStocks/bestTimeToBuyAndSellStocksWithCooldown.cpp), [burst balloons](DPWorkshop/mergeIntervals/burstBalloons.cpp) |
-| [Graphs](Graph/) | [Disjoint sets](Graph/disjointSet/), [shortest paths](Graph/dijkstrasAlgo/), [bridges and articulation points](Graph/bridgesAndArticulationPoints/) |
-| [Binary search](BinarySearch/) | Rotated arrays, page allocation, minimum time to complete trips |
-| [Sliding windows](SlidingWindow/) and [hashing](Hashing/) | Minimum window substring, subarrays with a given sum |
-| [Prefix and suffix sums](prefixSuffixSum/) and [Kadane’s algorithm](KadanesAlgorithm/) | Product except self, matrix queries, maximum subarray sum |
-| [Stacks](Stack/) and [priority queues](PriorityQueue/) | Stock span, largest rectangle in a histogram, nearest points |
-| [Greedy algorithms](GreedyPattern/) | Job sequencing, fractional knapsack, calendar overlap |
-| [Strings](Strings/) and [tries](Trie/) | KMP, longest happy prefix, maximum XOR |
-| [Recursion](RecursionBacktracking/) and [backtracking](BackTracking/) | Permutations, largest number in K swaps, splitting even integers |
-| [Bit manipulation](BitManipulation/) | Subarray OR, matrix score after flips |
-| [LeetCode Weekly Contest 383](LeetcodeContests/weekly383/) | Both versions of the word reversion problem |
+Practicing how to explain assumptions, discuss trade-offs, walk through examples, and articulate the reasoning behind a solution.
 
-## Session notes
+## Practice Areas
 
-Each link opens the notes for that day, including problem statements, worked examples, and draft solutions.
+| Topic | Concepts Explored |
+|---|---|
+| Dynamic Programming | State transitions, memoization, partitioning, DP on strings and trees |
+| Graphs | Traversals, shortest paths, minimum spanning trees, DSU |
+| Binary Search | Search spaces, allocation problems, monotonic conditions |
+| Sliding Window | Fixed and variable windows, frequency tracking |
+| Stacks & Heaps | Monotonic stacks, priority queues, top-K problems |
+| Strings & Tries | Pattern matching, prefix functions, bitwise tries |
+| Greedy | Interval scheduling, activity selection, sweep line |
+| Recursion & Backtracking | Permutations, decision trees, combinatorial problems |
 
-| Month | Sessions |
-| --- | --- |
-| November 2023 | [19 · Probability and word reversal](Notes/11-19-23.txt) · [26 · Constrained swaps](Notes/11-26-23.txt) |
-| December 2023 | [4 · Bit manipulation](Notes/12-04-23.txt) · [17 · Increasing subarrays](Notes/12-17-23.txt) · [24 · Bitwise OR](Notes/12-24-23.txt) · [31 · Team selection](Notes/12-31-23.txt) |
-| January 2024 | [14 · Stock trading](Notes/01-14-24.txt) · [20 · Counting islands](Notes/01-20-24.txt) · [27 · Increasing subsequences](Notes/01-27-24.txt) |
-| February 2024 | [11 · String subsequences](Notes/02-11-24.txt) · [14 · Array selection](Notes/02-14-24.txt) · [24 · Optimal play](Notes/02-24-24.txt) · [27 · Common subsequences](Notes/02-27-24.txt) |
+## Mock Interviews & Notes
 
-## Certificate
+The preparation was organized around six mock interview plans covering fundamental and advanced DSA topics.
 
-**Fullstack Development** · Preplaced · Issued 16 February 2024
+- [Mock Interview Schedule](https://github.com/knowgaurav/interview-prep/blob/main/AgnibhaPreplaced/Notes/Schedule.txt)
+- [Session Notes & Problem Discussions](https://github.com/knowgaurav/interview-prep/tree/main/AgnibhaPreplaced/Notes)
 
-[Verify certificate 60801 on Preplaced](https://www.preplaced.in/certificate?certificateId=60801)
+## Mentorship Certificate
+
+[Verify Certificate on Preplaced](https://www.preplaced.in/certificate?certificateId=60801)
 
 [![Gaurav Singh’s Preplaced certificate for three months of Fullstack Development mentorship with Agnibha Chakraborty](assets/Agnibha_Preplaced.png)](https://www.preplaced.in/certificate?certificateId=60801)
