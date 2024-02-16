@@ -1,0 +1,153 @@
+Q. Given an m x n 2D binary grid grid which represents a map of '1's (land) and '0's (water), return the number of islands.
+
+An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.
+
+ 
+
+Example 1:
+
+Input: grid = [
+  ["1","1","1","1","0"],
+  ["1","1","0","1","0"],
+  ["1","1","0","0","0"],
+  ["0","0","0","0","0"]
+]
+Output: 1
+
+Example 2:
+
+Input: grid = [
+  ["1","1","0","0","0"],
+  ["1","1","0","0","0"],
+  ["0","0","1","0","0"],
+  ["0","0","0","1","1"]
+]
+Output: 3
+ 
+ Q. You are given an n x n binary matrix grid where 1 represents land and 0 represents water.
+
+An island is a 4-directionally connected group of 1's not connected to any other 1's. There are exactly two islands in grid.
+
+You may change 0's to 1's to connect the two islands to form one island.
+
+Return the smallest number of 0's you must flip to connect the two islands.
+
+ 
+
+Example 1:
+
+Input: grid = [[0,1],[1,0]]
+Output: 1
+Example 2:
+
+Input: grid = [[0,1,0],[0,0,0],[0,0,1]]
+Output: 2
+Example 3:
+
+visitedParent[2] = true;
+!visitedParent[parent[3]]
+
+Input: grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]
+Output: 1
+
+
+11101
+10001
+11101
+
+class Solution{
+	private:
+  	int m, n;
+  	vector<pair<int, int>> directions = {{+1, 0}, {-1, 0}, {0, +1}, {0, -1}};
+  	void dfs(int i, int j, vvi &grid, vvi &visited, queue<pair<int, int>> &bfsQueue){
+    	visited[i][j] = true;
+      bfsQueue.push({i, j});
+      
+      for(auto &direction : directions){
+      	int adjI = i + dir.first;
+        int adjJ = j + dir.second;
+        
+        if(isValid(adjI, adjJ)){
+        	dfs(adjI, adjJ, grid, visited, bfsQueue);
+        }
+      }
+    }
+    
+    bool isValid(int i, int j){
+    	return i>=0 && i<m && j>=0 && j<n;
+    }
+    
+	public:
+	int getMinimumMoves(vector<vector<int>>& grid){
+  	rows = grid.size(), columns = grid[0].size();
+  	vector<vector<int>> visited(m, vector<int>(n, 0));
+    queue<pair<int, int>> bfsQueue;
+    
+    for(int i=0; i<m; i++){
+    	for(int j=0; j<n; j++){
+      	if(grid[i][j]){
+        	dfs(i, j, grid, bfsQueue);
+          break;
+        }
+      }
+    }
+    
+    int level = 0;
+    
+    while(!bfsQueue.empty()){
+			int size = bfsQueue.size();
+      
+      while(size--){
+      	pair<int, int> curr = bfsQueue.front();
+        bfsQueue.pop();
+
+        for(auto &dir : dirc){
+          int adjI = curr.first + dir.first;
+          int adjJ = curr.seocnd + dir.second;
+
+          if(isValid(adjI, adjJ)){
+            if(grid[adjI][adjJ]==0 && !visited[adjI][adjJ]){
+            	visited[adjI][adjJ] = true;
+              bfsQueue.push({adjI, adjJ});
+            }else if(grid[adjI][adjJ] && !visited[adjI][adjJ]){
+            	return level;
+            }
+          }
+        }
+      } 
+      level++;
+    }
+  }
+};
+
+
+
+I:
+11101
+10001
+11101
+
+22203
+20003
+22203
+
+
+
+
+Mock Interview 6 [01/20] [Graph]
+
+Strengths:
+1. Came up with the approach for both the problems very fast. Have a good grip on graph. 
+2. Code is modular.
+3. Have good understanding of space and time complexity.
+4. Good implementation speed.
+5. Think out loud. 
+
+Suggestions:
+1. Don't use acronym while writing the code. Use complete syntax.
+2. Start writing the code inside a method which has a meaningful name.
+3. Use meaningful variable and method names.
+4. Dry run the code on your own.
+
+Next -> Greedy. 
+

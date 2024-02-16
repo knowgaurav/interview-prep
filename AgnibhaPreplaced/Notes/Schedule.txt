@@ -1,0 +1,32 @@
+Mock Interview Plan 1: 
+
+Sliding window
+Arrays + Stacks + Queues
+Strings
+Linked List
+
+Mock Interview Plan 2: 
+
+Binary Search
+Bit Manipulation
+
+
+Mock Interview Plan 3: 
+Heaps
+Greedy
+
+Mock Interview Plan 4: 
+
+DP
+Recursion + Backtracking
+
+Mock Interview Plan 5: 
+
+Graph
+Trees
+
+Mock Interview Plan 6: 
+
+Advanced Data Structure (Trie + Fenwick Tree + Segment Tree) 
+
+

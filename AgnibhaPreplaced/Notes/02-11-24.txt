@@ -1,0 +1,221 @@
+Q. You are given two positive integers 𝑛 and 𝑘.
+
+Your task is to find a string 𝑠 such that all possible strings of length 𝑛 that can be formed using the first 𝑘 lowercase English alphabets occur as a subsequence of 𝑠.
+
+If there are multiple answers, return the one with the smallest length. If there are still multiple answers, you may return any of them.
+
+
+Test Cases:
+I: 1 2
+O: ab
+
+I: 2 1
+O: aa
+
+I: 2 2
+O: abba
+
+I: 2 3
+O: abcbac
+
+Constraints:
+
+1 <= n <= 26
+1 <= k <= 26
+
+
+I: 2 2
+O: abba
+
+
+aa
+ab
+ba
+bb
+
+
+n = 1, k =5 -> abcde
+
+a
+b
+c
+d
+e
+
+n = 2, k = 5
+aa bb cc dd ee ab ac ad ae ba bc bd be
+
+_                                _
+{a, b, c, d, e} -> abcde  {a,b,c,d,e} -> abcde
+
+abcdeabcde
+
+n = 4 k = 4
+
+class Solution{
+	string s solve(int n, int k){
+  	string temp = "";
+    
+    for(int i=0; i<k; i++){
+    	temp += ('a'+i);
+    }
+    
+    string res = "";
+    while(n--){
+    	res += temp;
+    }
+    
+    return res;
+  }
+};
+
+
+Q. You are given two integers 𝑛 and 𝑘 along with a string 𝑠 of length 𝑚.
+
+Your task is to check whether all possible strings of length 𝑛 that can be formed using the first 𝑘 lowercase English alphabets occur as a subsequence of 𝑠. 
+
+If the answer is NO, you also need to print a string of length 𝑛 that can be formed using the first 𝑘 lowercase English alphabets which does not occur as a subsequence of 𝑠.
+
+If there are multiple answers, you may return any of them.
+
+Test Cases:
+
+I: 
+2 2 4
+abba
+abbbaa
+
+aa
+bb
+ba
+ab
+ n = 1 k = 2
+aaaaaaaaaaaabbbbbbbbbbbbb
+baaaaa
+abbbb
+baaaaaabaaaa
+{a,b}
+n = 2 k = 2
+{a,b} {a,b}
+
+
+
+O:
+YES
+
+n = 2, k = 2
+aa
+ab
+bb 
+ba
+
+abab
+abba
+
+I:
+2 2 3
+abb
+O:
+aa
+
+int tempK = k;
+
+bool firstK(char ch){
+	if(ch-'a' <= k) return true;
+  return false;
+}
+n = 2, k = 2
+aaaaaaaaaaaaaaa
+
+for(int i=0; i<n; i++){
+	if(firstK){
+  	tempK--;
+  }
+  
+  if(tempK==0){
+  	tempN++;
+    tempK = K;
+  }
+}
+
+if(tempN == n){
+	
+}
+
+
+abab 
+abb
+
+I: 
+3 3 10
+aabbccabab
+O:
+ccc
+
+abcabcabc
+aabbccabab
+
+
+Constraints:
+𝑛(1≤𝑛≤26)
+𝑘(1≤𝑘≤26)
+𝑚(1≤𝑚≤1000)
+
+
+
+n = 2 k = 3
+aaaabbababaccccaaaaba
+
+cccaaaaba
+
+n = 1, k = 3
+aaaabbababac {a, b, c}
+
+n = 1, k = 3
+cccaaaab {a,b,c}
+
+n = 2, k = 3
+aa ab ac ba bb bc ca cb cc
+aaaabbababaccccaaaab
+{a,b,c}{c,a,b}
+n = 2, k = 3
+
+a b c
+
+aa ab ac ba bb bc ca cb cc
+
+n =
+
+k = 3
+
+ababbababbacccccabababccccbbbbaaaabbaa -> 
+n = 7, k = 3
+
+ababbababbac, n=1 {a, b, c}
+ccccab, n=2 {a, b, c}
+ababc, n=3 {a, b, c}
+cccbbbba, n=4 {a,b , c}
+aaaccaa {a, c}
+
+abccc
+cbcaccc
+
+n = 5, k = 3 No -> 
+ababbababbacccccabababccccbbbbaaaabbaa
+
+
+Mock Interview 8 [02/11]
+
+Strengths:
+1. Good at catching hints.
+2. Has fast thinking ability.
+
+
+Suggestions:
+1. Use meaningful variable and method names.
+2. Drive the interview and only let the final validations on the interviewer.
+3. Avoid using pseudo code. Try to explain by dry run. It will save time.
+4. Read the question and clarify every step. Don't assume. 
+
+
+
