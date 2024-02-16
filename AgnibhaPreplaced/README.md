@@ -1,16 +1,16 @@
 # Interview preparation with Agnibha Chakraborty
 
-I worked with Agnibha Chakraborty during a three-month, one-on-one Fullstack Development mentorship through Preplaced. This folder collects my C++ practice, mock interview plans, and session notes from that period, along with follow-up practice through March 2024.
+Agnibha Chakraborty mentored Gaurav Singh through Preplaced’s three-month, one-on-one Fullstack Development program. Interview preparation focused on data structures and algorithms through C++ exercises, mock interviews, and problem-solving sessions.
 
 ## Certificate
 
-Preplaced issued my certificate on **16 February 2024**. [Verify certificate 60801 on Preplaced](https://www.preplaced.in/certificate?certificateId=60801).
+Preplaced issued the certificate of completion to Gaurav Singh on **16 February 2024**. [Verify certificate 60801](https://www.preplaced.in/certificate?certificateId=60801).
 
 [![Gaurav Singh’s Preplaced certificate for three months of Fullstack Development mentorship with Agnibha Chakraborty](assets/Agnibha_Preplaced.png)](https://www.preplaced.in/certificate?certificateId=60801)
 
 ## Practice by topic
 
-Start with the [six mock interview plans](Notes/Schedule.txt) or open a topic below. Many files contain an online judge’s `Solution` class and an empty `main()`. To try an example locally, call the relevant method with your own input.
+The [six mock interview plans](Notes/Schedule.txt) group related topics for review. Many C++ files define a `Solution` class for an online judge and leave `main()` empty. Local testing requires a call to the relevant method with sample input.
 
 | Topic | Examples |
 | --- | --- |
@@ -28,7 +28,7 @@ Start with the [six mock interview plans](Notes/Schedule.txt) or open a topic be
 
 ## Session notes
 
-The dates below follow the original note filenames. The notes include worked examples, partial solutions, and questions for review.
+The session notes include worked examples, partial solutions, and review questions.
 
 | Month | Sessions |
 | --- | --- |
@@ -36,7 +36,3 @@ The dates below follow the original note filenames. The notes include worked exa
 | December 2023 | [4 · Bit manipulation](Notes/12-04-23.txt) · [17 · Increasing subarrays](Notes/12-17-23.txt) · [24 · Bitwise OR](Notes/12-24-23.txt) · [31 · Team selection](Notes/12-31-23.txt) |
 | January 2024 | [14 · Stock trading](Notes/01-14-24.txt) · [20 · Counting islands](Notes/01-20-24.txt) · [27 · Increasing subsequences](Notes/01-27-24.txt) |
 | February 2024 | [11 · String subsequences](Notes/02-11-24.txt) · [14 · Array selection](Notes/02-14-24.txt) · [24 · Optimal play](Notes/02-24-24.txt) · [27 · Common subsequences](Notes/02-27-24.txt) |
-
-## Archive history
-
-I imported the original 180 C++ files and 14 text files individually, using each file’s recorded creation time in India Standard Time for the Git dates. These timestamps span **12 November 2023 to 11 March 2024**. Some notes were saved after the session named in the file. The [pair-removal draft](Notes/test.cpp) is unfinished.
