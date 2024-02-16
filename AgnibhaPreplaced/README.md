@@ -53,4 +53,4 @@ The preparation was organized around six mock interview plans covering fundament
 
 [Verify Certificate on Preplaced](https://www.preplaced.in/certificate?certificateId=60801)
 
-[![Gaurav Singh’s Preplaced certificate for three months of Fullstack Development mentorship with Agnibha Chakraborty](assets/Agnibha_Preplaced.png)](https://www.preplaced.in/certificate?certificateId=60801)
+[![Gaurav Singh’s Preplaced certificate for three months of Fullstack Development mentorship with Agnibha Chakraborty](assets/preplaced-certificate-60801.png)](https://www.preplaced.in/certificate?certificateId=60801)
