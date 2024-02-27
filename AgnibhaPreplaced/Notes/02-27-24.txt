@@ -1,0 +1,141 @@
+Q. Given K permutaions of N numbers (1....N). Find the length of the longest common subsequence of these permutations.
+
+K = 3
+N = 4 
+[1, 4, 2, 3]
+[4, 1, 2, 3]
+[1, 2, 4, 3]
+
+Answer = 3 
+[1, 2, 3] is the longest common subsequnce of these k permutations.
+
+[1, 2, 3, 4, 5]
+[4, 5, 1, 2, 3]
+[4, 3, 5, 2, 1]
+
+Answer = 2 [4, 5]
+
+1 ≤ n ≤ 1000 
+2 ≤ k ≤ 5
+
+
+
+K = 3
+N = 4 
+[1, 4, 2, 3]
+[4, 1, 2, 3]
+[1, 2, 4, 3]
+
+
+[1, 2, 3]
+
+1 2
+1 3
+2 3
+4 3
+
+
+
+1 -> 2
+1 -> 3
+2 -> 3
+4 -> 3
+
+1 2 3
+1 2 3, 2 (4->3)
+
+
+
+[1, 2, 3]
+[1, 2, 3]
+[1, 2, 3]
+1->3
+2->3
+1->2
+[0, 0, 0]
+
+
+
+1 -> 2 -> 
+
+class Solution{
+	public:
+  	int lcsOfPermutations(int n, int k, vector<vector<int>> perms){
+    	vector<vector<int>> adjL(n, vector<int>());
+      map<pair<int, int>, int> idxMapping;
+      
+      for(int i=0; i<k; i++){
+      	for(int j=0; j<n; j++){
+        	idxMapping[{i, nums[j]}] = j;
+        }
+      }
+      
+      for(int i=0; i<n; i++){
+      	for(int j=i+1; j<n; j++){
+      		int u = perms[0][i], v = perms[0][j];
+          bool flag = true;
+          
+          for(int m=1; m<k; m++){
+						int idx1 = idxMapping[{m, u}], idx2 = idxMapping[{m, v}];
+            
+            if(idx2 < idx1){
+            	flag = false;
+            	break;
+            }
+          }
+          
+          if(flag){
+          	adjL[u].push_back(v); // No cycle
+            // inDegree[v]++;
+          }
+        }
+      }
+      
+      queue<int> q;
+      vector<int> dist(n, 1);
+      vector<int> inDegree(n, 0);
+      
+      for(int i=0; i<n; i++){
+      	for(auto it : adjL[i]){
+        	indegree[it]++;
+        }
+      }
+      
+      for(int i=0; i<n; i++){
+      	if(inDegree[i] == 0){
+        	q.push(i);
+        }
+      }
+      
+      while(!q.empty()){
+      	int curr = q.front();
+        q.pop();
+        
+        for(int n : adjL[curr]){
+        	inDegree[n]--;
+          if(inDegree[n]==0){
+          	q.push(n);
+          }
+          
+          if(dist[curr]+1 < dist[n]){
+          	dist[n] = dist[curr] + 1;
+          }
+        }
+      }
+      
+      return *max_element(dist.begin(), dist.end());
+    }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
